@@ -1,7 +1,7 @@
 {
-  "name": "ns-vue-vite-demo",
+  "name": "tw-invoice-checker",
   "main": "src/app.ts",
-  "version": "1.0.0",
+  "version": "0.0.0",
   "private": true,
   "scripts": {
     "dev:ios": "concurrently -k -n vite,ns 'npm run dev:server:ios' 'wait-on tcp:5173 && npm run ios'",
