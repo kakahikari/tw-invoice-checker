@@ -1,50 +1,49 @@
 <script lang="ts" setup>
-import type { Button, EventData } from "@nativescript/core";
-import { ref, computed, onMounted, onUnmounted } from "nativescript-vue";
-import { InAppBrowser } from 'nativescript-inappbrowser';
+import { ref, computed } from "nativescript-vue";
+import { APP_NAME } from "../constants";
+import NumberKeypad from "./NumberKeypad.vue";
+import type { InvoiceDigits } from "../../types/invoice";
 
-declare var com: any;
-const counter = ref(0);
-const message = computed(() => {
-  return `Hype Counter: ${counter.value}`;
-});
+const inputNumbers = ref<InvoiceDigits>([]);
 
-// HMR plugins or native platform APIs
-function enterNow(evt: EventData) {
-  InAppBrowser.open("https://viteconf.amsterdam");
-  return;
-
-  // You can also use native platform APIs directly
-  // Try commenting above and uncommenting below to see it in action
-  const url = "https://viteconf.amsterdam";
-  if ((evt.object as Button)?.ios) {
-    const nsUrl = NSURL.URLWithString(url);
-    const app = UIApplication.sharedApplication;
-    app.openURLOptionsCompletionHandler(nsUrl, NSDictionary.new(), (success: boolean) => {
-      // Handle success or failure
-    });
-  } else {
-    const nativeApp = com.tns.NativeScriptApplication.getInstance();
-    const context =
-      nativeApp.getApplicationContext() as android.content.Context;
-    const intent = new android.content.Intent(
-      android.content.Intent.ACTION_VIEW,
-      android.net.Uri.parse(url.trim())
-    );
-    intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-    context.startActivity(intent);
+// 處理數字輸入
+function onNumberPress(value: string) {
+  const current = inputNumbers.value;
+  const digit = parseInt(value, 10);
+  if (current.length === 0) {
+    inputNumbers.value = [digit];
+  } else if (current.length === 1) {
+    inputNumbers.value = [current[0], digit];
+  } else if (current.length === 2) {
+    inputNumbers.value = [current[0], current[1], digit];
   }
 }
 
-let interval: any;
-onMounted(() => {
-  console.log("mounted");
-  interval = setInterval(() => counter.value++, 20);
-});
+// 處理刪除
+function onDeletePress() {
+  const current = inputNumbers.value;
+  if (current.length === 3) {
+    inputNumbers.value = [current[0], current[1]];
+  } else if (current.length === 2) {
+    inputNumbers.value = [current[0]];
+  } else {
+    inputNumbers.value = [];
+  }
+}
 
-onUnmounted(() => {
-  console.log("unmounted");
-  clearInterval(interval);
+// 處理清除
+function onClearPress() {
+  inputNumbers.value = [];
+}
+
+// 顯示用字串（佔位符格式）
+const displayText = computed(() => {
+  const digits = inputNumbers.value;
+  return [
+    digits[0] ?? "_",
+    digits[1] ?? "_",
+    digits[2] ?? "_",
+  ].join(" ");
 });
 </script>
 
@@ -52,29 +51,20 @@ onUnmounted(() => {
   <Frame>
     <Page class="bg-[#251353]" statusBarStyle="light">
       <ActionBar>
-        <Label text="ViteConf 2025" class="font-bold text-lg" />
+        <Label :text="APP_NAME" class="font-bold text-lg text-white" />
       </ActionBar>
-
       <GridLayout rows="auto, *">
-        <ImageCacheIt
-          src="https://media.licdn.com/dms/image/v2/D4E12AQGNN12uyxHB9A/article-cover_image-shrink_720_1280/B4EZenL8YRHsAI-/0/1750856620336?e=2147483647&v=beta&t=9X5KA3DAJsHnQ1BE26Qeduzg6HNoPKeQf5GwZNOIoSU"
-          stretch="aspectFill"
-          class="h-60 align-top"
-        />
+        <Label
+          class="text-3xl align-middle text-center text-white font-bold"
+          :text="displayText"
+        ></Label>
         <GridLayout row="1" rows="*,auto,*" class="gradient-purple p-6">
-          <Label
-            class="text-xl align-middle text-center text-[#77c9fa] font-bold"
-            :text="message"
+          <NumberKeypad
+            row="3"
+            @number="onNumberPress"
+            @delete="onDeletePress"
+            @clear="onClearPress"
           />
-
-          <Button
-            row="1"
-            @tap="enterNow"
-            class="p-6 text-white font-bold border-4 border-[#77c9fa] rounded-lg text-xl gradient-light-purple"
-            horizontalAlignment="center"
-          >
-            Enter Now
-          </Button>
         </GridLayout>
       </GridLayout>
     </Page>
