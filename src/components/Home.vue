@@ -2,6 +2,7 @@
 import { ref, computed } from "nativescript-vue";
 import { APP_NAME } from "../constants";
 import NumberKeypad from "./NumberKeypad.vue";
+import AppMenu from "./AppMenu.vue";
 import type { InvoiceDigits } from "../../types/invoice";
 
 const inputNumbers = ref<InvoiceDigits>([]);
@@ -52,10 +53,11 @@ const displayText = computed(() => {
     <Page class="bg-[#251353]" statusBarStyle="light">
       <ActionBar>
         <Label :text="APP_NAME" class="font-bold text-lg text-white" />
+        <AppMenu />
       </ActionBar>
       <GridLayout rows="auto, *">
         <Label
-          class="text-3xl align-middle text-center text-white font-bold"
+          class="text-7xl align-middle text-center text-white font-bold"
           :text="displayText"
         ></Label>
         <GridLayout row="1" rows="*,auto,*" class="gradient-purple p-6">
