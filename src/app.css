@@ -1,16 +1,74 @@
-@import "tailwindcss/theme.css";
-@import "tailwindcss/preflight.css";
-@import "tailwindcss/utilities.css";
+@import "tailwindcss";
 
-ActionBar {
-  background-color: #251353;
+/* 
+ * --------------------------------------------------------------------------
+ *  Theme Colors Management
+ * --------------------------------------------------------------------------
+ *  統一管理應用程式的配色系統 (深色/淺色模式)
+ */
+
+/* 主背景色 (Page, 上半部顯示區) */
+.theme-bg-primary {
+  background-color: #16a34a; /* green-600 */
+  color: white;
+}
+.ns-dark .theme-bg-primary,
+.ns-dark.theme-bg-primary {
+  background-color: #064e3b; /* emerald-900 */
   color: white;
 }
 
-.gradient-purple {
-  background: linear-gradient(to bottom, #251353, #000);
+/* 次要背景色 (下半部鍵盤區容器) */
+.theme-bg-secondary {
+  background-color: #f0fdf4; /* green-50 */
+}
+.ns-dark .theme-bg-secondary,
+.ns-dark.theme-bg-secondary {
+  background-color: #020617; /* slate-950 */
 }
 
-.gradient-light-purple {
-  background: linear-gradient(to bottom, #6544b7, #251353);
+/* ActionBar */
+ActionBar {
+  background-color: #16a34a; /* green-600 */
+  color: white;
+}
+.ns-dark ActionBar {
+  background-color: #064e3b; /* emerald-900 */
+  color: white;
+}
+
+/* 
+ * --------------------------------------------------------------------------
+ *  Keypad Buttons
+ * --------------------------------------------------------------------------
+ */
+
+/* 一般數字鍵 */
+.key-normal {
+  background-color: #ffffff;
+  color: #0f172a; /* slate-900 */
+}
+.ns-dark .key-normal {
+  background-color: #334155; /* slate-700 */
+  color: #ffffff;
+}
+
+/* 清除鍵 (C) */
+.key-clear {
+  background-color: #ef4444; /* red-500 */
+  color: white;
+}
+.ns-dark .key-clear {
+  background-color: #dc2626; /* red-600 */
+  color: white;
+}
+
+/* 刪除鍵 (⌫) */
+.key-delete {
+  background-color: #f97316; /* orange-500 */
+  color: white;
+}
+.ns-dark .key-delete {
+  background-color: #ea580c; /* orange-600 */
+  color: white;
 }

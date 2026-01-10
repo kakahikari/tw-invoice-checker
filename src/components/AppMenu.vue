@@ -1,17 +1,17 @@
 <script lang="ts" setup>
-import { ref } from "nativescript-vue";
-import { Dialogs, Application, isAndroid } from "@nativescript/core";
+import { inject, type Ref } from "nativescript-vue";
+import { Dialogs, isAndroid } from "@nativescript/core";
 import { APP_NAME } from "../constants";
+import { useTheme } from "../theme";
+
+// 使用全域主題狀態
+const { isDarkMode, toggleTheme } = useTheme();
 
 // 選單選項
 const MENU_OPTIONS = {
-  TOGGLE_THEME: "切換深色/淺色模式",
   PRIVACY: "隱私條款",
   ABOUT: "關於",
 } as const;
-
-// 深色模式狀態
-const isDarkMode = ref(Application.systemAppearance() === "dark");
 
 // 顯示選單
 async function showMenu() {
@@ -32,17 +32,6 @@ async function showMenu() {
   } else if (result === MENU_OPTIONS.ABOUT) {
     showAbout();
   }
-}
-
-// 切換深色/淺色模式
-function toggleTheme() {
-  isDarkMode.value = !isDarkMode.value;
-  // TODO: 實作實際的主題切換邏輯
-  Dialogs.alert({
-    title: "主題切換",
-    message: isDarkMode.value ? "已切換為深色模式" : "已切換為淺色模式",
-    okButtonText: "確定",
-  });
 }
 
 // 顯示隱私條款

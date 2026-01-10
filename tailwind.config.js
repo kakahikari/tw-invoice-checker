@@ -1,13 +1,14 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./src/**/*.{css,vue,ts,tsx}"],
-  // use the .ns-dark class to control dark mode (applied by NativeScript) - since 'media' (default) is not supported.
+  // 使用 .ns-dark class 控制深色模式（NativeScript 自動套用）
   darkMode: ["class", ".ns-dark"],
   theme: {
     extend: {},
   },
   plugins: [],
   corePlugins: {
-    preflight: false, // disables browser-specific resets
+    // disables browser-specific resets
+    preflight: false,
   },
 };

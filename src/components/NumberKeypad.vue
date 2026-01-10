@@ -26,19 +26,23 @@ function onKeyPress(key: string) {
   }
 }
 
-// 取得按鍵樣式
+// 取得按鍵 CSS class
 function getKeyClass(key: string): string {
   if (key === "C") {
-    return "bg-red-500 text-white";
+    return "key-clear";
   } else if (key === "⌫") {
-    return "bg-orange-500 text-white";
+    return "key-delete";
   }
-  return "bg-white dark:bg-slate-600 text-slate-800 dark:text-white";
+  return "key-normal";
 }
 </script>
 
 <template>
-  <GridLayout rows="auto, auto, auto, auto" columns="*, *, *" class="bg-slate-200 dark:bg-slate-700 p-2">
+  <GridLayout
+    rows="auto, auto, auto, auto"
+    columns="*, *, *"
+    class="p-2 theme-bg-secondary"
+  >
     <Button
       v-for="(key, keyIndex) in keypadRows.flat()"
       :key="keyIndex"

@@ -4,6 +4,10 @@ import { APP_NAME } from "../constants";
 import NumberKeypad from "./NumberKeypad.vue";
 import AppMenu from "./AppMenu.vue";
 import type { InvoiceDigits } from "../../types/invoice";
+import { useTheme } from "../theme";
+
+// 使用全域主題狀態
+const { isDarkMode } = useTheme();
 
 const inputNumbers = ref<InvoiceDigits>([]);
 
@@ -40,33 +44,33 @@ function onClearPress() {
 // 顯示用字串（佔位符格式）
 const displayText = computed(() => {
   const digits = inputNumbers.value;
-  return [
-    digits[0] ?? "_",
-    digits[1] ?? "_",
-    digits[2] ?? "_",
-  ].join(" ");
+  return [digits[0] ?? "_", digits[1] ?? "_", digits[2] ?? "_"].join(" ");
 });
 </script>
 
 <template>
   <Frame>
-    <Page class="bg-[#251353]" statusBarStyle="light">
+    <Page
+      :class="{ 'ns-dark': isDarkMode }"
+      class="theme-bg-primary"
+      statusBarStyle="light"
+    >
       <ActionBar>
         <Label :text="APP_NAME" class="font-bold text-lg text-white" />
         <AppMenu />
       </ActionBar>
-      <GridLayout rows="auto, *">
+      <GridLayout rows="auto, *" class="theme-bg-primary">
         <Label
+          row="0"
           class="text-7xl align-middle text-center text-white font-bold"
           :text="displayText"
         ></Label>
-        <GridLayout row="1" rows="*,auto,*" class="gradient-purple p-6">
+        <GridLayout row="1" rows="*,auto,*" class="p-6 theme-bg-secondary">
           <NumberKeypad
-            row="3"
+            row="1"
             @number="onNumberPress"
             @delete="onDeletePress"
-            @clear="onClearPress"
-          />
+          ></NumberKeypad>
         </GridLayout>
       </GridLayout>
     </Page>
