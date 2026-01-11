@@ -42,8 +42,9 @@ export function useInAppBrowser() {
           toolbarColor: isDarkMode ? '#0f172a' : '#7e22ce',
           secondaryToolbarColor: isDarkMode ? '#1e293b' : '#9333ea',
           navigationBarColor: isDarkMode ? '#0f172a' : '#7e22ce',
-          enableUrlBarHiding: true,
-          enableDefaultShare: true,
+          enableUrlBarHiding: false,
+          enableDefaultShare: false,
+          hasBackButton: false,
           forceCloseOnRedirection: false,
         })
       } else {
