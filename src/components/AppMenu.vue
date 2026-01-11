@@ -1,11 +1,13 @@
 <script lang="ts" setup>
-import { inject, type Ref } from "nativescript-vue";
 import { Dialogs, isAndroid } from "@nativescript/core";
-import { APP_NAME } from "../constants";
+import { APP_NAME, URLS } from "../constants";
 import { useTheme } from "../theme";
+import { useInAppBrowser } from "../composables/useInAppBrowser";
 
 // 使用全域主題狀態
 const { isDarkMode, toggleTheme } = useTheme();
+
+const { openUrl } = useInAppBrowser();
 
 // 選單選項
 const MENU_OPTIONS = {
@@ -35,12 +37,9 @@ async function showMenu() {
 }
 
 // 顯示隱私條款
-function showPrivacyPolicy() {
-  Dialogs.alert({
-    title: "隱私條款",
-    message:
-      "本應用程式不會收集或儲存任何個人資料。所有發票資料僅在本機處理，不會上傳至任何伺服器。",
-    okButtonText: "確定",
+async function showPrivacyPolicy() {
+  await openUrl(URLS.PRIVACY_POLICY, {
+    isDarkMode: isDarkMode.value,
   });
 }
 
