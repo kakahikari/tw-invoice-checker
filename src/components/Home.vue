@@ -5,9 +5,16 @@ import NumberKeypad from './NumberKeypad.vue'
 import AppMenu from './AppMenu.vue'
 import type { InvoiceDigits } from '../../types/invoice'
 import { useTheme } from '../theme'
+import { useWinningNumbers } from '../composables/useWinningNumbers'
 
 // 使用全域主題狀態
 const { isDarkMode } = useTheme()
+
+// 初始化開獎號碼資料
+const { initWinningNumbers } = useWinningNumbers()
+initWinningNumbers().catch(err => {
+  console.error('初始化開獎號碼失敗:', err)
+})
 
 const inputNumbers = ref<InvoiceDigits>([])
 

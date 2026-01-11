@@ -14,4 +14,7 @@ export const URLS = {
 // ApplicationSettings 儲存 key
 export const STORAGE_KEYS = {
   DARK_MODE: 'darkModeEnabled',
+  WINNING_NUMBERS_UPDATE_TIME: 'winningNumbersUpdateTime',
+  // 開獎號碼資料（最新兩期）
+  WINNING_NUMBERS: 'winningNumbers',
 } as const
