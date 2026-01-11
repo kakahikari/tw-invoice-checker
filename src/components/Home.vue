@@ -1,51 +1,51 @@
 <script lang="ts" setup>
-import { ref, computed } from "nativescript-vue";
-import { APP_NAME } from "../constants";
-import NumberKeypad from "./NumberKeypad.vue";
-import AppMenu from "./AppMenu.vue";
-import type { InvoiceDigits } from "../../types/invoice";
-import { useTheme } from "../theme";
+import { ref, computed } from 'nativescript-vue'
+import { APP_NAME } from '../constants'
+import NumberKeypad from './NumberKeypad.vue'
+import AppMenu from './AppMenu.vue'
+import type { InvoiceDigits } from '../../types/invoice'
+import { useTheme } from '../theme'
 
 // 使用全域主題狀態
-const { isDarkMode } = useTheme();
+const { isDarkMode } = useTheme()
 
-const inputNumbers = ref<InvoiceDigits>([]);
+const inputNumbers = ref<InvoiceDigits>([])
 
 // 處理數字輸入
 function onNumberPress(value: string) {
-  const current = inputNumbers.value;
-  const digit = parseInt(value, 10);
+  const current = inputNumbers.value
+  const digit = parseInt(value, 10)
   if (current.length === 0) {
-    inputNumbers.value = [digit];
+    inputNumbers.value = [digit]
   } else if (current.length === 1) {
-    inputNumbers.value = [current[0], digit];
+    inputNumbers.value = [current[0], digit]
   } else if (current.length === 2) {
-    inputNumbers.value = [current[0], current[1], digit];
+    inputNumbers.value = [current[0], current[1], digit]
   }
 }
 
 // 處理刪除
 function onDeletePress() {
-  const current = inputNumbers.value;
+  const current = inputNumbers.value
   if (current.length === 3) {
-    inputNumbers.value = [current[0], current[1]];
+    inputNumbers.value = [current[0], current[1]]
   } else if (current.length === 2) {
-    inputNumbers.value = [current[0]];
+    inputNumbers.value = [current[0]]
   } else {
-    inputNumbers.value = [];
+    inputNumbers.value = []
   }
 }
 
 // 處理清除
 function onClearPress() {
-  inputNumbers.value = [];
+  inputNumbers.value = []
 }
 
 // 顯示用字串（佔位符格式）
 const displayText = computed(() => {
-  const digits = inputNumbers.value;
-  return [digits[0] ?? "_", digits[1] ?? "_", digits[2] ?? "_"].join(" ");
-});
+  const digits = inputNumbers.value
+  return [digits[0] ?? '_', digits[1] ?? '_', digits[2] ?? '_'].join(' ')
+})
 </script>
 
 <template>

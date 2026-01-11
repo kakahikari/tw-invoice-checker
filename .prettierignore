@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build outputs
+platforms/
+hooks/
+
+# NativeScript specific
+App_Resources/
+
+# Patches
+patches/
+
+# Temporary files
+*.log
+.DS_Store

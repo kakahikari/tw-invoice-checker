@@ -1,9 +1,9 @@
-import { CoreTypes, TouchManager, View } from "@nativescript/core";
+import { CoreTypes, TouchManager, View } from '@nativescript/core'
 
-const originalTransformMap = new WeakMap<View, any>();
+const originalTransformMap = new WeakMap<View, any>()
 export function initGlobals() {
   // default Touch animations
-  TouchManager.enableGlobalTapAnimations = true;
+  TouchManager.enableGlobalTapAnimations = true
   TouchManager.animations = {
     down: (view: View) => {
       if (__APPLE__) {
@@ -17,17 +17,17 @@ export function initGlobals() {
           () => {
             if (view?.ios) {
               if (!originalTransformMap.has(view)) {
-                originalTransformMap.set(view, view.ios.transform);
+                originalTransformMap.set(view, view.ios.transform)
               }
 
               view.ios.transform = CGAffineTransformConcat(
                 originalTransformMap.get(view),
-                CGAffineTransformMakeScale(0.97, 0.97)
-              );
+                CGAffineTransformMakeScale(0.97, 0.97),
+              )
             }
           },
-          (success) => {}
-        );
+          success => {},
+        )
       } else {
         view
           ?.animate({
@@ -36,7 +36,7 @@ export function initGlobals() {
             curve: CoreTypes.AnimationCurve.easeInOut,
           })
           .then(() => {})
-          .catch(() => {});
+          .catch(() => {})
       }
     },
     up: (view: View) => {
@@ -52,11 +52,11 @@ export function initGlobals() {
             if (view?.ios) {
               view.ios.transform =
                 originalTransformMap.get(view) ??
-                CGAffineTransformMakeScale(1, 1);
+                CGAffineTransformMakeScale(1, 1)
             }
           },
-          (success) => {}
-        );
+          success => {},
+        )
       } else {
         view
           ?.animate({
@@ -65,8 +65,8 @@ export function initGlobals() {
             curve: CoreTypes.AnimationCurve.easeInOut,
           })
           .then(() => {})
-          .catch(() => {});
+          .catch(() => {})
       }
     },
-  };
+  }
 }

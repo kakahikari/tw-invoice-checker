@@ -2,38 +2,38 @@
 // 九宮格數字鍵盤組件
 
 const emit = defineEmits<{
-  number: [value: string];
-  delete: [];
-  clear: [];
-}>();
+  number: [value: string]
+  delete: []
+  clear: []
+}>()
 
 // 九宮格數字鍵盤配置
 const keypadRows = [
-  ["1", "2", "3"],
-  ["4", "5", "6"],
-  ["7", "8", "9"],
-  ["C", "0", "⌫"],
-];
+  ['1', '2', '3'],
+  ['4', '5', '6'],
+  ['7', '8', '9'],
+  ['C', '0', '⌫'],
+]
 
 // 處理鍵盤按鍵
 function onKeyPress(key: string) {
-  if (key === "C") {
-    emit("clear");
-  } else if (key === "⌫") {
-    emit("delete");
+  if (key === 'C') {
+    emit('clear')
+  } else if (key === '⌫') {
+    emit('delete')
   } else {
-    emit("number", key);
+    emit('number', key)
   }
 }
 
 // 取得按鍵 CSS class
 function getKeyClass(key: string): string {
-  if (key === "C") {
-    return "key-clear";
-  } else if (key === "⌫") {
-    return "key-delete";
+  if (key === 'C') {
+    return 'key-clear'
+  } else if (key === '⌫') {
+    return 'key-delete'
   }
-  return "key-normal";
+  return 'key-normal'
 }
 </script>
 

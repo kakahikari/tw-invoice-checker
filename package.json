@@ -11,7 +11,8 @@
     "ios": "ns debug ios",
     "android": "ns debug android",
     "postinstall": "patch-package",
-    "clean": "ns clean"
+    "clean": "ns clean",
+    "format": "prettier --write \"src/**/*.{ts,vue,js,json}\" \"*.{ts,js,json}\""
   },
   "dependencies": {
     "@nativescript/core": "~9.0.8",
@@ -30,6 +31,8 @@
     "concurrently": "^9.0.1",
     "nativescript": "~9.0.1",
     "patch-package": "^8.0.1",
+    "prettier": "^3.7.4",
+    "prettier-plugin-css-order": "^2.2.0",
     "tailwindcss": "^4.1.18",
     "typescript": "~5.9.0",
     "wait-on": "^7.2.0"

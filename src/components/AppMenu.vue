@@ -1,38 +1,38 @@
 <script lang="ts" setup>
-import { Dialogs, isAndroid } from "@nativescript/core";
-import { APP_NAME, URLS } from "../constants";
-import { useTheme } from "../theme";
-import { useInAppBrowser } from "../composables/useInAppBrowser";
+import { Dialogs, isAndroid } from '@nativescript/core'
+import { APP_NAME, URLS } from '../constants'
+import { useTheme } from '../theme'
+import { useInAppBrowser } from '../composables/useInAppBrowser'
 
 // 使用全域主題狀態
-const { isDarkMode, toggleTheme } = useTheme();
+const { isDarkMode, toggleTheme } = useTheme()
 
-const { openUrl } = useInAppBrowser();
+const { openUrl } = useInAppBrowser()
 
 // 選單選項
 const MENU_OPTIONS = {
-  PRIVACY: "隱私條款",
-  ABOUT: "關於",
-} as const;
+  PRIVACY: '隱私條款',
+  ABOUT: '關於',
+} as const
 
 // 顯示選單
 async function showMenu() {
   const currentThemeText = isDarkMode.value
-    ? "切換為淺色模式"
-    : "切換為深色模式";
+    ? '切換為淺色模式'
+    : '切換為深色模式'
 
   const result = await Dialogs.action({
-    title: "選單",
-    cancelButtonText: "取消",
+    title: '選單',
+    cancelButtonText: '取消',
     actions: [currentThemeText, MENU_OPTIONS.PRIVACY, MENU_OPTIONS.ABOUT],
-  });
+  })
 
   if (result === currentThemeText) {
-    toggleTheme();
+    toggleTheme()
   } else if (result === MENU_OPTIONS.PRIVACY) {
-    showPrivacyPolicy();
+    showPrivacyPolicy()
   } else if (result === MENU_OPTIONS.ABOUT) {
-    showAbout();
+    showAbout()
   }
 }
 
@@ -40,16 +40,16 @@ async function showMenu() {
 async function showPrivacyPolicy() {
   await openUrl(URLS.PRIVACY_POLICY, {
     isDarkMode: isDarkMode.value,
-  });
+  })
 }
 
 // 顯示關於
 function showAbout() {
   Dialogs.alert({
-    title: "關於",
+    title: '關於',
     message: `${APP_NAME}\n\n版本：1.0.0\n\n台灣發票對獎工具，快速比對發票末三碼。`,
-    okButtonText: "確定",
-  });
+    okButtonText: '確定',
+  })
 }
 </script>
 

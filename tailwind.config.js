@@ -1,8 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{css,vue,ts,tsx}"],
+  content: ['./src/**/*.{css,vue,ts,tsx}'],
   // 使用 .ns-dark class 控制深色模式（NativeScript 自動套用）
-  darkMode: ["class", ".ns-dark"],
+  darkMode: ['class', '.ns-dark'],
   theme: {
     extend: {},
   },
@@ -11,4 +11,4 @@ module.exports = {
     // disables browser-specific resets
     preflight: false,
   },
-};
+}
