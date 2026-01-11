@@ -3,11 +3,13 @@ import { Dialogs, isAndroid } from '@nativescript/core'
 import { APP_NAME, URLS } from '../constants'
 import { useTheme } from '../theme'
 import { useInAppBrowser } from '../composables/useInAppBrowser'
+import { useAppVersion } from '../composables/useAppVersion'
 
 // 使用全域主題狀態
 const { isDarkMode, toggleTheme } = useTheme()
 
 const { openUrl } = useInAppBrowser()
+const { getVersionInfo } = useAppVersion()
 
 // 選單選項
 const MENU_OPTIONS = {
@@ -45,9 +47,10 @@ async function showPrivacyPolicy() {
 
 // 顯示關於
 function showAbout() {
+  const versionInfo = getVersionInfo()
   Dialogs.alert({
     title: '關於',
-    message: `${APP_NAME}\n\n版本：1.0.0\n\n台灣發票對獎工具，快速比對發票末三碼。`,
+    message: `${APP_NAME}\n\n版本：${versionInfo.version}\n建置號：${versionInfo.buildNumber}\n平台：${versionInfo.platform}\n\n台灣發票對獎工具，快速比對發票末三碼。`,
     okButtonText: '確定',
   })
 }
