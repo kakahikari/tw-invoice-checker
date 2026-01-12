@@ -11,7 +11,7 @@ import { useWinningNumbers } from '../composables/useWinningNumbers'
 const { isDarkMode } = useTheme()
 
 // 初始化開獎號碼資料
-const { initWinningNumbers } = useWinningNumbers()
+const { initWinningNumbers, formattedUpdateDate } = useWinningNumbers()
 initWinningNumbers().catch(err => {
   console.error('初始化開獎號碼失敗:', err)
 })
@@ -66,7 +66,7 @@ const displayText = computed(() => {
         <Label :text="APP_NAME" class="font-bold text-lg text-white" />
         <AppMenu />
       </ActionBar>
-      <GridLayout rows="auto, *" class="theme-bg-primary">
+      <GridLayout rows="auto, *, 80" class="theme-bg-primary">
         <Label
           row="0"
           class="text-7xl align-middle text-center text-white font-bold"
@@ -80,6 +80,13 @@ const displayText = computed(() => {
             @clear="onClearPress"
           ></NumberKeypad>
         </GridLayout>
+        <Label
+          v-if="formattedUpdateDate"
+          row="2"
+          verticalAlignment="center"
+          :text="`開獎號碼更新日期：${formattedUpdateDate}`"
+          class="text-sm text-center text-white opacity-70"
+        ></Label>
       </GridLayout>
     </Page>
   </Frame>

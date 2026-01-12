@@ -1,4 +1,4 @@
-import { ref } from 'nativescript-vue'
+import { ref, computed } from 'nativescript-vue'
 import { ApplicationSettings, Http } from '@nativescript/core'
 import type {
   WinningNumbersApiResponse,
@@ -15,6 +15,28 @@ const isLoading = ref(false)
 
 // 全域狀態：錯誤訊息
 const error = ref<string | null>(null)
+
+// 全域狀態：更新時間
+const updateTime = ref<string | null>(null)
+
+/**
+ * 格式化的更新日期（YYYY/MM/DD）
+ */
+const formattedUpdateDate = computed(() => {
+  if (!updateTime.value) {
+    return null
+  }
+  try {
+    const date = new Date(updateTime.value)
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    return `${year}/${month}/${day}`
+  } catch (err) {
+    console.error('格式化日期失敗:', err)
+    return null
+  }
+})
 
 /**
  * 從本地儲存讀取開獎號碼資料
@@ -122,6 +144,7 @@ async function updateWinningNumbers(
 
       // 更新全域狀態
       winningNumbers.value = latestTwoPeriods
+      updateTime.value = remoteData.updateTime
 
       if (hasDataChanged) {
         console.log(`開獎號碼已更新，更新時間：${remoteData.updateTime}`)
@@ -148,6 +171,7 @@ async function updateWinningNumbers(
     } else {
       // 使用本地資料
       winningNumbers.value = localData.periods
+      updateTime.value = localData.updateTime
       console.log('使用本地開獎號碼資料')
       if (localData.periods.length > 0) {
         console.log('開獎資料:')
@@ -168,6 +192,7 @@ async function updateWinningNumbers(
     const localData = loadFromLocal()
     if (localData) {
       winningNumbers.value = localData.periods
+      updateTime.value = localData.updateTime
       console.log('更新失敗，使用本地快取資料')
       return {
         success: false,
@@ -193,6 +218,7 @@ async function initWinningNumbers(): Promise<void> {
   const localData = loadFromLocal()
   if (localData) {
     winningNumbers.value = localData.periods
+    updateTime.value = localData.updateTime
     console.log('已載入本地開獎號碼資料')
   }
 
@@ -207,6 +233,7 @@ export function useWinningNumbers() {
     winningNumbers,
     isLoading,
     error,
+    formattedUpdateDate,
     updateWinningNumbers,
     initWinningNumbers,
   }
