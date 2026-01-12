@@ -97,15 +97,15 @@ async function updateWinningNumbers(
       ? new Date(localData.updateTime).getTime()
       : 0
 
-    console.log('時間比對:', {
-      本地時間: localData?.updateTime || '無',
-      遠端時間: remoteData.updateTime,
-      本地較新: localUpdateTime > remoteUpdateTime,
-    })
-
     // 檢查是否需要更新：本地無資料或遠端資料較新
     const needsUpdate = !localData || remoteUpdateTime > localUpdateTime
     const hasDataChanged = needsUpdate // 只有在需要更新時才算資料有變化
+
+    console.log('時間比對:', {
+      本地時間: localData?.updateTime || '無',
+      遠端時間: remoteData.updateTime,
+      需要更新: needsUpdate,
+    })
 
     // 如果需要更新或強制更新（強制更新時仍需檢查是否真的有資料變化）
     if (forceUpdate || needsUpdate) {
