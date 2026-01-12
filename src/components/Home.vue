@@ -77,6 +77,7 @@ const displayText = computed(() => {
             row="1"
             @number="onNumberPress"
             @delete="onDeletePress"
+            @clear="onClearPress"
           ></NumberKeypad>
         </GridLayout>
       </GridLayout>
