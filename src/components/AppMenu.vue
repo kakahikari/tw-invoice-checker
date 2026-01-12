@@ -12,11 +12,13 @@ const { isDarkMode, toggleTheme } = useTheme()
 
 const { openUrl } = useInAppBrowser()
 const { getVersionInfo } = useAppVersion()
-const { winningNumbers, isLoading, error, updateWinningNumbers } =
-  useWinningNumbers()
-
-// 當前顯示的期數索引（0 = 最新期, 1 = 上一期）
-const currentPeriodIndex = ref(0)
+const {
+  winningNumbers,
+  isLoading,
+  error,
+  updateWinningNumbers,
+  currentPeriodIndex,
+} = useWinningNumbers()
 
 // 選單選項
 const MENU_OPTIONS = {
@@ -93,9 +95,6 @@ function formatWinningNumbersMessage(): string {
 
 // 顯示開獎號碼
 async function showWinningNumbers() {
-  // 重置為顯示最新期
-  currentPeriodIndex.value = 0
-
   let keepShowing = true
   while (keepShowing) {
     const message = formatWinningNumbersMessage()

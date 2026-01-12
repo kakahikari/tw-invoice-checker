@@ -19,6 +19,9 @@ const error = ref<string | null>(null)
 // 全域狀態：更新時間
 const updateTime = ref<string | null>(null)
 
+// 全域狀態：當前選中的期數索引（0 = 最新期）
+const currentPeriodIndex = ref(0)
+
 /**
  * 格式化的更新日期（YYYY/MM/DD）
  */
@@ -234,6 +237,7 @@ export function useWinningNumbers() {
     isLoading,
     error,
     formattedUpdateDate,
+    currentPeriodIndex,
     updateWinningNumbers,
     initWinningNumbers,
   }
