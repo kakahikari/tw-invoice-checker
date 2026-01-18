@@ -84,8 +84,8 @@ npm run clean
 
     ```vue
     <script setup>
-    import { useTheme } from "../theme";
-    const { isDarkMode } = useTheme();
+    import { useTheme } from '../theme'
+    const { isDarkMode } = useTheme()
     </script>
 
     <template>
@@ -108,3 +108,51 @@ npm run clean
       background-color: #064e3b;
     }
     ```
+
+## 測試
+
+### 概述
+
+本專案使用 Vitest 為核心業務邏輯撰寫單元測試。由於這是 NativeScript 專案，測試策略專注於純邏輯部分，避開需要原生環境的程式碼
+
+### 測試統計
+
+- **總測試數**: 40 個
+- **測試檔案**: 2 個
+- **測試覆蓋範圍**:
+  - ✅ `useInvoiceChecker` - 21 個測試
+  - ✅ `useWinningNumbers` - 19 個測試
+
+### 執行測試
+
+```bash
+# 執行所有測試
+npm test
+```
+
+### 測試架構
+
+#### 測試檔案位置
+
+測試檔案與被測試檔案放在同一目錄：
+
+```
+src/composables/
+├── useInvoiceChecker.ts
+├── useInvoiceChecker.spec.ts       # ← 測試檔案
+├── useWinningNumbers.ts
+└── useWinningNumbers.spec.ts       # ← 測試檔案
+```
+
+#### Mock 設定
+
+為了在 Node.js 環境中測試 NativeScript 程式碼，建立了 mock 檔案：
+
+```
+__mocks__/
+├── nativescript-vue.ts             # Mock Vue 3 API
+├── @nativescript/core.ts           # Mock NativeScript 核心模組
+└── nativescript-inappbrowser.ts    # Mock InAppBrowser 套件
+```
+
+這些 mock 在 `vitest.config.ts` 中透過 alias 設定自動載入

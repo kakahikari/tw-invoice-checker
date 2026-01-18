@@ -12,7 +12,8 @@
     "android": "ns debug android",
     "postinstall": "patch-package",
     "clean": "ns clean",
-    "format": "prettier --write \"src/**/*.{ts,vue,js,json}\" \"*.{ts,js,json}\""
+    "format": "prettier --write \"src/**/*.{ts,vue,js,json}\" \"*.{ts,js,json}\"",
+    "test": "vitest run"
   },
   "dependencies": {
     "@nativescript/core": "~9.0.8",
@@ -28,13 +29,16 @@
     "@nativescript/types": "~9.0.0",
     "@nativescript/vite": "^1.0.5",
     "@types/node": "^22.14.0",
+    "@vitest/ui": "^4.0.17",
     "concurrently": "^9.0.1",
+    "happy-dom": "^20.3.1",
     "nativescript": "~9.0.1",
     "patch-package": "^8.0.1",
     "prettier": "^3.7.4",
     "prettier-plugin-css-order": "^2.2.0",
     "tailwindcss": "^4.1.18",
     "typescript": "~5.9.0",
+    "vitest": "^4.0.17",
     "wait-on": "^7.2.0"
   }
 }
