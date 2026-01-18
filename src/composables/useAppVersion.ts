@@ -25,8 +25,9 @@ export function useAppVersion() {
     if (__APPLE__) {
       // iOS: 從 Info.plist 讀取 CFBundleShortVersionString
       const mainBundle = NSBundle.mainBundle
-      const version =
-        mainBundle.infoDictionary.objectForKey('CFBundleShortVersionString')
+      const version = mainBundle.infoDictionary.objectForKey(
+        'CFBundleShortVersionString',
+      )
       return version?.toString() || '1.0.0'
     } else {
       // Android: 從 PackageInfo 讀取 versionName
@@ -37,7 +38,7 @@ export function useAppVersion() {
         const packageInfo = packageManager.getPackageInfo(packageName, 0)
         return packageInfo.versionName || '1.0.0'
       } catch (error) {
-        console.error('無法讀取 Android 版本號:', error)
+        console.error('[useAppVersion] 無法讀取 Android 版本號:', error)
         return '1.0.0'
       }
     }
@@ -66,7 +67,7 @@ export function useAppVersion() {
           packageInfo.getLongVersionCode?.() ?? packageInfo.versionCode
         return versionCode.toString()
       } catch (error) {
-        console.error('無法讀取 Android 建置號:', error)
+        console.error('[useAppVersion] 無法讀取 Android 建置號:', error)
         return '1'
       }
     }

@@ -23,7 +23,7 @@ const {
   currentPeriodIndex: selectedPeriodIndex,
 } = useWinningNumbers()
 initWinningNumbers().catch(err => {
-  console.error('初始化開獎號碼失敗:', err)
+  console.error('[Home] 初始化開獎號碼失敗:', err)
 })
 
 // 初始化對獎功能

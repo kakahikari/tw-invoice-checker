@@ -56,7 +56,6 @@ export function useInvoiceChecker() {
     }
 
     // 檢查是否有開獎號碼資料
-    console.log('[useInvoiceChecker] 開獎號碼長度:', targetPeriods.length)
     if (targetPeriods.length === 0) {
       console.warn('[useInvoiceChecker] 無開獎號碼資料，無法對獎')
       return { hasWon: false, matches: [] }
@@ -64,7 +63,6 @@ export function useInvoiceChecker() {
 
     // 取得最新期開獎號碼
     const latestPeriod = targetPeriods[0]
-    console.log('[useInvoiceChecker] 最新期:', latestPeriod.months)
 
     // 將輸入的三個數字轉為字串（補零至三位數）
     const inputLastThree = digits

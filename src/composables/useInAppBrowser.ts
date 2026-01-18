@@ -52,7 +52,7 @@ export function useInAppBrowser() {
         Utils.openUrl(url)
       }
     } catch (error) {
-      console.error('InAppBrowser 開啟失敗:', error)
+      console.error('[useInAppBrowser] InAppBrowser 開啟失敗:', error)
       // 發生錯誤時使用系統瀏覽器作為後備方案
       Utils.openUrl(url)
     }
