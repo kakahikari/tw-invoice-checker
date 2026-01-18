@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { $navigateTo } from 'nativescript-vue'
 import { Dialogs, isAndroid } from '@nativescript/core'
 import { APP_NAME, URLS, AUDIO_VERSIONS } from '../constants'
 import { useTheme } from '../theme'
@@ -6,7 +7,7 @@ import { useAudioControl } from '../composables/useAudioControl'
 import { useInAppBrowser } from '../composables/useInAppBrowser'
 import { useAppVersion } from '../composables/useAppVersion'
 import { useWinningNumbers } from '../composables/useWinningNumbers'
-import { useWinningNumbersUI } from '../composables/useWinningNumbersUI'
+import WinningNumbersPage from './WinningNumbersPage.vue'
 
 // 使用全域主題狀態
 const { isDarkMode, toggleTheme } = useTheme()
@@ -17,8 +18,7 @@ const { currentAudioVersion, isMuted, toggleSound, showAudioVersionSelector } =
 
 const { openUrl } = useInAppBrowser()
 const { getVersionInfo } = useAppVersion()
-const { winningNumbers, currentPeriodIndex } = useWinningNumbers()
-const { showWinningNumbersDialog } = useWinningNumbersUI()
+const { currentPeriodIndex } = useWinningNumbers()
 
 // 選單選項
 const MENU_OPTIONS = {
@@ -58,9 +58,10 @@ async function showMenu() {
   })
 
   if (result === MENU_OPTIONS.WINNING_NUMBERS) {
-    await showWinningNumbersDialog({
-      winningNumbers,
-      currentPeriodIndex,
+    $navigateTo(WinningNumbersPage, {
+      props: {
+        initialPeriodIndex: currentPeriodIndex.value,
+      },
     })
   } else if (result === currentThemeText) {
     toggleTheme()

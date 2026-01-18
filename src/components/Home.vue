@@ -1,9 +1,10 @@
 <script lang="ts" setup>
-import { ref, computed, nextTick } from 'nativescript-vue'
+import { ref, computed, nextTick, $navigateTo } from 'nativescript-vue'
 import { Dialogs } from '@nativescript/core'
 import { APP_NAME } from '../constants'
 import NumberKeypad from './NumberKeypad.vue'
 import AppMenu from './AppMenu.vue'
+import WinningNumbersPage from './WinningNumbersPage.vue'
 import type { InvoiceDigits } from '../../types/invoice'
 import { useTheme } from '../theme'
 import { useWinningNumbers } from '../composables/useWinningNumbers'
@@ -12,7 +13,6 @@ import {
   type WinningMatch,
 } from '../composables/useInvoiceChecker'
 import { useAppSound } from '../composables/useAppSound'
-import { useWinningNumbersUI } from '../composables/useWinningNumbersUI'
 
 // 使用全域主題狀態
 const { isDarkMode } = useTheme()
@@ -28,14 +28,12 @@ initWinningNumbers().catch(err => {
   console.error('[Home] 初始化開獎號碼失敗:', err)
 })
 
-// 初始化顯示開獎號碼UI
-const { showWinningNumbersDialog } = useWinningNumbersUI()
-
-// 處理開啟開獎號碼對話框
+// 處理開啟開獎號碼頁面
 function onShowWinningNumbersRequest() {
-  showWinningNumbersDialog({
-    winningNumbers,
-    currentPeriodIndex: selectedPeriodIndex,
+  $navigateTo(WinningNumbersPage, {
+    props: {
+      initialPeriodIndex: selectedPeriodIndex.value,
+    },
   })
 }
 
