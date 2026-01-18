@@ -11,6 +11,7 @@ import {
   useInvoiceChecker,
   type WinningMatch,
 } from '../composables/useInvoiceChecker'
+import { useAppSound } from '../composables/useAppSound'
 
 // 使用全域主題狀態
 const { isDarkMode } = useTheme()
@@ -28,6 +29,9 @@ initWinningNumbers().catch(err => {
 
 // 初始化對獎功能
 const { checkInvoice } = useInvoiceChecker()
+
+// 初始化音效播放
+const { playWinSound, playLoseSound } = useAppSound()
 
 const inputNumbers = ref<InvoiceDigits>([])
 // 防止重複觸發對獎的標記
@@ -173,7 +177,10 @@ async function performCheck() {
     console.log('[Home] 對獎結果:', result)
 
     if (result.hasWon) {
+      playWinSound().catch(e => console.error(e))
       await showWinningDialog(result.matches)
+    } else {
+      playLoseSound().catch(e => console.error(e))
     }
   } catch (error) {
     console.error('[Home] 對獎檢查失敗:', error)

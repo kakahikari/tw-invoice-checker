@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 // 九宮格數字鍵盤組件
 import { onUnmounted } from 'nativescript-vue'
-import { useKeypadSound } from '../composables/useKeypadSound'
+import { useAppSound } from '../composables/useAppSound'
 
 const emit = defineEmits<{
   number: [value: string]
@@ -10,7 +10,7 @@ const emit = defineEmits<{
 }>()
 
 // 初始化音效播放
-const { playDigitSound, dispose } = useKeypadSound()
+const { playDigitSound, dispose } = useAppSound()
 
 // 組件銷毀時釋放播放器資源
 onUnmounted(() => {

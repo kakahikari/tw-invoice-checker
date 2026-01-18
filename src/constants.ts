@@ -85,3 +85,9 @@ export const AUDIO_PATHS: Record<AudioVersion, Record<number, string> | null> =
       9: '~/assets/sounds/taiwanese-female/9.m4a',
     },
   }
+
+// 對獎結果音效路徑
+export const RESULT_SOUND_PATHS = {
+  WIN: '~/assets/sounds/win.mp3',
+  LOSE: '~/assets/sounds/lose.mp3',
+} as const
