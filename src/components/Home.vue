@@ -12,6 +12,7 @@ import {
   type WinningMatch,
 } from '../composables/useInvoiceChecker'
 import { useAppSound } from '../composables/useAppSound'
+import { useWinningNumbersUI } from '../composables/useWinningNumbersUI'
 
 // 使用全域主題狀態
 const { isDarkMode } = useTheme()
@@ -26,6 +27,17 @@ const {
 initWinningNumbers().catch(err => {
   console.error('[Home] 初始化開獎號碼失敗:', err)
 })
+
+// 初始化顯示開獎號碼UI
+const { showWinningNumbersDialog } = useWinningNumbersUI()
+
+// 處理開啟開獎號碼對話框
+function onShowWinningNumbersRequest() {
+  showWinningNumbersDialog({
+    winningNumbers,
+    currentPeriodIndex: selectedPeriodIndex,
+  })
+}
 
 // 初始化對獎功能
 const { checkInvoice } = useInvoiceChecker()
@@ -87,6 +99,8 @@ function onNumberPress(value: string) {
 
 // 處理刪除
 function onDeletePress() {
+  if (isChecking.value) return
+
   const current = inputNumbers.value
   if (current.length === 3) {
     inputNumbers.value = [current[0], current[1]]
@@ -99,6 +113,7 @@ function onDeletePress() {
 
 // 處理清除
 function onClearPress() {
+  if (isChecking.value) return
   inputNumbers.value = []
 }
 
@@ -157,6 +172,7 @@ async function showWinningDialog(matches: WinningMatch[]) {
 async function performCheck() {
   // 設定檢查中標記，防止重複觸發
   isChecking.value = true
+  await new Promise(resolve => setTimeout(resolve, 300))
 
   try {
     console.log('[Home] 開始對獎，輸入:', inputNumbers.value)
@@ -234,6 +250,7 @@ const displayText = computed(() => {
               <Label
                 :text="currentMonths"
                 class="text-center text-white font-bold text-2xl"
+                @tap="onShowWinningNumbersRequest"
               />
               <Button
                 v-if="canTogglePeriod"

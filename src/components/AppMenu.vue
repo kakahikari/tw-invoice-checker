@@ -6,6 +6,7 @@ import { useAudioControl } from '../composables/useAudioControl'
 import { useInAppBrowser } from '../composables/useInAppBrowser'
 import { useAppVersion } from '../composables/useAppVersion'
 import { useWinningNumbers } from '../composables/useWinningNumbers'
+import { useWinningNumbersUI } from '../composables/useWinningNumbersUI'
 
 // 使用全域主題狀態
 const { isDarkMode, toggleTheme } = useTheme()
@@ -16,13 +17,8 @@ const { currentAudioVersion, isMuted, toggleSound, showAudioVersionSelector } =
 
 const { openUrl } = useInAppBrowser()
 const { getVersionInfo } = useAppVersion()
-const {
-  winningNumbers,
-  isLoading,
-  error,
-  updateWinningNumbers,
-  currentPeriodIndex,
-} = useWinningNumbers()
+const { winningNumbers, currentPeriodIndex } = useWinningNumbers()
+const { showWinningNumbersDialog } = useWinningNumbersUI()
 
 // 選單選項
 const MENU_OPTIONS = {
@@ -62,7 +58,10 @@ async function showMenu() {
   })
 
   if (result === MENU_OPTIONS.WINNING_NUMBERS) {
-    await showWinningNumbers()
+    await showWinningNumbersDialog({
+      winningNumbers,
+      currentPeriodIndex,
+    })
   } else if (result === currentThemeText) {
     toggleTheme()
   } else if (result === soundToggleText) {
@@ -73,106 +72,6 @@ async function showMenu() {
     showPrivacyPolicy()
   } else if (result === MENU_OPTIONS.ABOUT) {
     showAbout()
-  }
-}
-
-// 格式化開獎號碼訊息
-function formatWinningNumbersMessage(): string {
-  if (isLoading.value) {
-    return '載入中...'
-  }
-
-  if (error.value) {
-    return `錯誤：${error.value}`
-  }
-
-  if (winningNumbers.value.length === 0) {
-    return '暫無開獎號碼資料'
-  }
-
-  const period = winningNumbers.value[currentPeriodIndex.value]
-  if (!period) {
-    return '暫無開獎號碼資料'
-  }
-
-  let message = `${period.months}\n`
-  message += `兌獎期限：${period.redemptionDate}\n\n`
-  message += `特別獎：${period.specialPrize}\n`
-  message += `特獎：${period.grandPrize}\n\n`
-  message += `頭獎：\n`
-  period.firstPrize.forEach(prize => {
-    message += `  ${prize}\n`
-  })
-
-  if (period.additionalSixthPrize.length > 0) {
-    message += `\n增頒六獎：\n`
-    period.additionalSixthPrize.forEach(prize => {
-      message += `  ${prize}\n`
-    })
-  }
-
-  return message
-}
-
-// 顯示開獎號碼
-async function showWinningNumbers() {
-  let keepShowing = true
-  while (keepShowing) {
-    const message = formatWinningNumbersMessage()
-
-    const ActionTypes = {
-      UPDATE: '嘗試更新',
-      CLOSE: '關閉',
-      SWITCH_PERIOD: (period: string) => `切換至 ${period}`,
-    }
-
-    // 根據資料狀態決定顯示的按鈕
-    const actions: string[] = []
-
-    // 永遠顯示更新按鈕
-    if (!isLoading.value) {
-      actions.push(ActionTypes.UPDATE)
-    }
-
-    // 如果有兩期資料，顯示切換按鈕
-    let switchOption = ''
-    if (!isLoading.value && !error.value && winningNumbers.value.length > 1) {
-      const otherPeriodIndex = currentPeriodIndex.value === 0 ? 1 : 0
-      const otherPeriod = winningNumbers.value[otherPeriodIndex]
-      switchOption = ActionTypes.SWITCH_PERIOD(otherPeriod.months)
-      actions.push(switchOption)
-    }
-
-    actions.push(ActionTypes.CLOSE)
-
-    const result = await Dialogs.action({
-      title: '開獎號碼',
-      message,
-      cancelButtonText: '取消',
-      actions,
-    })
-
-    if (result === ActionTypes.UPDATE) {
-      // 執行更新
-      const updateResult = await updateWinningNumbers(true)
-
-      // 顯示更新結果提示
-      if (updateResult.success) {
-        await Dialogs.alert({
-          title: updateResult.updated ? '更新成功' : '開獎號碼已是最新',
-          message: updateResult.message,
-          okButtonText: '確定',
-        })
-      }
-      // 繼續顯示對話框
-    } else if (switchOption && result === switchOption) {
-      // 切換期數
-      currentPeriodIndex.value = currentPeriodIndex.value === 0 ? 1 : 0
-      // 繼續顯示對話框
-    } else {
-      // 關閉或取消
-      keepShowing = false
-    }
   }
 }
 
