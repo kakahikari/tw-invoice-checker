@@ -1,14 +1,17 @@
 <script lang="ts" setup>
 import { Dialogs, isAndroid } from '@nativescript/core'
-import { ref } from 'nativescript-vue'
-import { APP_NAME, URLS } from '../constants'
+import { APP_NAME, URLS, AUDIO_VERSIONS } from '../constants'
 import { useTheme } from '../theme'
+import { useAudio } from '../audio'
 import { useInAppBrowser } from '../composables/useInAppBrowser'
 import { useAppVersion } from '../composables/useAppVersion'
 import { useWinningNumbers } from '../composables/useWinningNumbers'
 
 // 使用全域主題狀態
 const { isDarkMode, toggleTheme } = useTheme()
+
+// 使用全域音效狀態
+const { setAudioVersion, getCurrentVersionLabel } = useAudio()
 
 const { openUrl } = useInAppBrowser()
 const { getVersionInfo } = useAppVersion()
@@ -33,12 +36,15 @@ async function showMenu() {
     ? '切換為淺色模式'
     : '切換為深色模式'
 
+  const currentAudioText = `鍵盤音效：${getCurrentVersionLabel()}`
+
   const result = await Dialogs.action({
     title: '選單',
     cancelButtonText: '取消',
     actions: [
       MENU_OPTIONS.WINNING_NUMBERS,
       currentThemeText,
+      currentAudioText,
       MENU_OPTIONS.PRIVACY,
       MENU_OPTIONS.ABOUT,
     ],
@@ -48,6 +54,8 @@ async function showMenu() {
     await showWinningNumbers()
   } else if (result === currentThemeText) {
     toggleTheme()
+  } else if (result === currentAudioText) {
+    await showAudioVersionSelector()
   } else if (result === MENU_OPTIONS.PRIVACY) {
     showPrivacyPolicy()
   } else if (result === MENU_OPTIONS.ABOUT) {
@@ -160,6 +168,24 @@ async function showPrivacyPolicy() {
   await openUrl(URLS.PRIVACY_POLICY, {
     isDarkMode: isDarkMode.value,
   })
+}
+
+// 顯示音效版本選擇器
+async function showAudioVersionSelector() {
+  const actions = AUDIO_VERSIONS.map(v => v.label)
+
+  const result = await Dialogs.action({
+    title: '選擇鍵盤音效',
+    message: `目前：${getCurrentVersionLabel()}`,
+    cancelButtonText: '取消',
+    actions,
+  })
+
+  // 找到選中的版本
+  const selectedVersion = AUDIO_VERSIONS.find(v => v.label === result)
+  if (selectedVersion) {
+    setAudioVersion(selectedVersion.value)
+  }
 }
 
 // 顯示關於

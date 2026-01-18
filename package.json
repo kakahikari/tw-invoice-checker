@@ -16,6 +16,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@nativescript-community/audio": "^6.4.13",
     "@nativescript/core": "~9.0.8",
     "@triniwiz/nativescript-image-cache-it": "^7.5.0",
     "@valor/nativescript-websockets": "^2.0.2",
