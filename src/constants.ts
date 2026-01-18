@@ -21,11 +21,14 @@ export const STORAGE_KEYS = {
   WINNING_NUMBERS: 'winningNumbers',
   // 鍵盤音效版本
   AUDIO_VERSION: 'audioVersion',
+  // 音效是否靜音
+  IS_MUTED: 'isMuted',
+  // 鍵盤佈局是否反轉
+  KEYPAD_LAYOUT_REVERSED: 'keypadLayoutReversed',
 } as const
 
 // 音效版本列表
 export const AUDIO_VERSIONS: readonly AudioVersionInfo[] = [
-  { value: 'none', label: '關閉音效' },
   { value: 'mandarin-male', label: '國語男聲' },
   { value: 'mandarin-female', label: '國語女聲' },
   { value: 'taiwanese-male', label: '台語男聲' },
@@ -35,7 +38,6 @@ export const AUDIO_VERSIONS: readonly AudioVersionInfo[] = [
 // 音效檔案路徑對應（0-9 的音效路徑）
 export const AUDIO_PATHS: Record<AudioVersion, Record<number, string> | null> =
   {
-    none: null,
     'mandarin-male': {
       0: '~/assets/sounds/mandarin-male/0.m4a',
       1: '~/assets/sounds/mandarin-male/1.m4a',
@@ -90,4 +92,20 @@ export const AUDIO_PATHS: Record<AudioVersion, Record<number, string> | null> =
 export const RESULT_SOUND_PATHS = {
   WIN: '~/assets/sounds/win.mp3',
   LOSE: '~/assets/sounds/lose.mp3',
+} as const
+
+// 鍵盤佈局配置
+export const KEYPAD_LAYOUTS = {
+  NORMAL: [
+    ['1', '2', '3'],
+    ['4', '5', '6'],
+    ['7', '8', '9'],
+    ['C', '0', '⌫'],
+  ],
+  REVERSED: [
+    ['7', '8', '9'],
+    ['4', '5', '6'],
+    ['1', '2', '3'],
+    ['C', '0', '⌫'],
+  ],
 } as const

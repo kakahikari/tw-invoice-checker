@@ -11,38 +11,47 @@ import type { AudioVersion } from '../../types/audio'
  * 負責管理音效播放器實例，並提供數字按鍵與對獎結果音效播放功能
  */
 export function useAppSound() {
-  const { currentAudioVersion } = useAudio()
+  const { currentAudioVersion, isMuted } = useAudio()
 
-  // 用來記錄目前 Player 對應的音效版本
-  // 初始化時優先從 ApplicationSettings 讀取，以確保與全局狀態同步
+  // 用來記錄目前 Player 對應的音效版本與靜音狀態
   let lastAudioVersion: AudioVersion =
     (ApplicationSettings.getString(
       STORAGE_KEYS.AUDIO_VERSION,
     ) as AudioVersion) || 'mandarin-male'
 
+  let lastMuted: boolean = ApplicationSettings.getBoolean(
+    STORAGE_KEYS.IS_MUTED,
+    false,
+  )
+
   // 音效播放器實例
   let player: TNSPlayer | null = null
 
   // 初始化播放器
-  if (lastAudioVersion !== 'none') {
+  if (!lastMuted) {
     player = new TNSPlayer()
   }
 
   // 對獎結果音效播放器（獨立於鍵盤音效）
   let resultPlayer: TNSPlayer | null = null
 
-  // 輔助函式：根據版本重建或銷毀 Player
-  // 回傳 true 代表需要(且已嘗試)銷毀資源
-  async function updatePlayerForVersion(
+  // 輔助函式：根據版本與靜音狀態重建或銷毀 Player
+  async function updatePlayerState(
     newVersion: AudioVersion,
+    newMuted: boolean,
   ): Promise<void> {
-    if (newVersion === lastAudioVersion && player) {
-      return // 版本沒變且 Player 存在，不用做事
+    if (
+      newVersion === lastAudioVersion &&
+      newMuted === lastMuted &&
+      (newMuted || player)
+    ) {
+      return // 狀態沒變且符合預期，不用做事
     }
 
     lastAudioVersion = newVersion
+    lastMuted = newMuted
 
-    if (newVersion === 'none') {
+    if (newMuted) {
       // 切換到靜音，釋放資源
       if (player) {
         const p = player
@@ -61,9 +70,14 @@ export function useAppSound() {
     }
   }
 
-  // 監聽音效版本變化 (保留 watch 作為即時反應機制)
+  // 監聽音效版本變化
   watch(currentAudioVersion, async newValue => {
-    await updatePlayerForVersion(newValue)
+    await updatePlayerState(newValue, isMuted.value)
+  })
+
+  // 監聽靜音狀態變化
+  watch(isMuted, async newMuted => {
+    await updatePlayerState(currentAudioVersion.value, newMuted)
   })
 
   /**
@@ -71,20 +85,23 @@ export function useAppSound() {
    * @param digit 數字 0-9
    */
   async function playDigitSound(digit: number) {
-    // [Fix] 強制檢查 ApplicationSettings 中的最新設定
-    // 這可以解決因 HMR 或組件生命週期導致 ref 狀態不同步的問題
+    // 強制檢查 ApplicationSettings 中的最新設定
     const storedVersion = ApplicationSettings.getString(
       STORAGE_KEYS.AUDIO_VERSION,
     ) as AudioVersion
-    const effectiveVersion = storedVersion || lastAudioVersion
+    const storedMuted = ApplicationSettings.getBoolean(
+      STORAGE_KEYS.IS_MUTED,
+      false,
+    )
 
+    const effectiveVersion = storedVersion || lastAudioVersion
     // 如果存儲的設定跟當前記憶中的不一樣，立即更新 Player 狀態
-    if (effectiveVersion !== lastAudioVersion) {
-      await updatePlayerForVersion(effectiveVersion)
+    if (effectiveVersion !== lastAudioVersion || storedMuted !== lastMuted) {
+      await updatePlayerState(effectiveVersion, storedMuted)
     }
 
     // 檢查是否啟用音效
-    if (lastAudioVersion === 'none') {
+    if (lastMuted) {
       return
     }
 
@@ -154,12 +171,16 @@ export function useAppSound() {
     debugName: string,
     volume: number = 1.0,
   ): Promise<void> {
-    // 檢查是否啟用音效（尊重全域設定）
+    // 檢查是否啟用音效
+    const storedMuted = ApplicationSettings.getBoolean(
+      STORAGE_KEYS.IS_MUTED,
+      false,
+    )
     const storedVersion = ApplicationSettings.getString(
       STORAGE_KEYS.AUDIO_VERSION,
     ) as AudioVersion
 
-    if (storedVersion === 'none') {
+    if (storedMuted) {
       return
     }
 

@@ -6,7 +6,6 @@ export type AudioVersion =
   | 'mandarin-female' // 國語女聲
   | 'taiwanese-male' // 台語男聲
   | 'taiwanese-female' // 台語女聲
-  | 'none' // 關閉音效
 
 /**
  * 音效版本顯示資訊

@@ -2,7 +2,7 @@
 import { Dialogs, isAndroid } from '@nativescript/core'
 import { APP_NAME, URLS, AUDIO_VERSIONS } from '../constants'
 import { useTheme } from '../theme'
-import { useAudio } from '../audio'
+import { useAudioControl } from '../composables/useAudioControl'
 import { useInAppBrowser } from '../composables/useInAppBrowser'
 import { useAppVersion } from '../composables/useAppVersion'
 import { useWinningNumbers } from '../composables/useWinningNumbers'
@@ -10,8 +10,9 @@ import { useWinningNumbers } from '../composables/useWinningNumbers'
 // 使用全域主題狀態
 const { isDarkMode, toggleTheme } = useTheme()
 
-// 使用全域音效狀態
-const { setAudioVersion, getCurrentVersionLabel } = useAudio()
+// 使用音效控制 Composable
+const { currentAudioVersion, isMuted, toggleSound, showAudioVersionSelector } =
+  useAudioControl()
 
 const { openUrl } = useInAppBrowser()
 const { getVersionInfo } = useAppVersion()
@@ -36,7 +37,16 @@ async function showMenu() {
     ? '切換為淺色模式'
     : '切換為深色模式'
 
-  const currentAudioText = `鍵盤音效：${getCurrentVersionLabel()}`
+  // 判斷音效是否開啟
+  const isSoundEnabled = !isMuted.value
+  const soundToggleText = isSoundEnabled ? '聲音開關：開啟' : '聲音開關：關閉'
+
+  // 取得當前語音版本名稱
+  const currentLabel =
+    AUDIO_VERSIONS.find(v => v.value === currentAudioVersion.value)?.label ||
+    '選擇音效'
+
+  const audioVersionText = `切換音效${isSoundEnabled ? '：' + currentLabel : ''}`
 
   const result = await Dialogs.action({
     title: '選單',
@@ -44,7 +54,8 @@ async function showMenu() {
     actions: [
       MENU_OPTIONS.WINNING_NUMBERS,
       currentThemeText,
-      currentAudioText,
+      soundToggleText,
+      audioVersionText,
       MENU_OPTIONS.PRIVACY,
       MENU_OPTIONS.ABOUT,
     ],
@@ -54,7 +65,9 @@ async function showMenu() {
     await showWinningNumbers()
   } else if (result === currentThemeText) {
     toggleTheme()
-  } else if (result === currentAudioText) {
+  } else if (result === soundToggleText) {
+    toggleSound()
+  } else if (result === audioVersionText) {
     await showAudioVersionSelector()
   } else if (result === MENU_OPTIONS.PRIVACY) {
     showPrivacyPolicy()
@@ -168,24 +181,6 @@ async function showPrivacyPolicy() {
   await openUrl(URLS.PRIVACY_POLICY, {
     isDarkMode: isDarkMode.value,
   })
-}
-
-// 顯示音效版本選擇器
-async function showAudioVersionSelector() {
-  const actions = AUDIO_VERSIONS.map(v => v.label)
-
-  const result = await Dialogs.action({
-    title: '選擇鍵盤音效',
-    message: `目前：${getCurrentVersionLabel()}`,
-    cancelButtonText: '取消',
-    actions,
-  })
-
-  // 找到選中的版本
-  const selectedVersion = AUDIO_VERSIONS.find(v => v.label === result)
-  if (selectedVersion) {
-    setAudioVersion(selectedVersion.value)
-  }
 }
 
 // 顯示關於

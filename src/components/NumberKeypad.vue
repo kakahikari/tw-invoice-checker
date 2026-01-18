@@ -1,7 +1,9 @@
 <script lang="ts" setup>
 // 九宮格數字鍵盤組件
-import { onUnmounted } from 'nativescript-vue'
+import { onUnmounted, ref, watch } from 'nativescript-vue'
 import { useAppSound } from '../composables/useAppSound'
+import { useKeypadLayout } from '../keypad'
+import ToolbarKeypad from './ToolbarKeypad.vue'
 
 const emit = defineEmits<{
   number: [value: string]
@@ -12,18 +14,21 @@ const emit = defineEmits<{
 // 初始化音效播放
 const { playDigitSound, dispose } = useAppSound()
 
+// 使用鍵盤佈局管理
+const { currentLayout, isLayoutReversed } = useKeypadLayout()
+
+// 用於觸發重新渲染的 key
+const layoutKey = ref(0)
+
+// 監聽佈局變化，更新 key 以觸發完整重新渲染
+watch(isLayoutReversed, () => {
+  layoutKey.value++
+})
+
 // 組件銷毀時釋放播放器資源
 onUnmounted(() => {
   dispose()
 })
-
-// 九宮格數字鍵盤配置
-const keypadRows = [
-  ['1', '2', '3'],
-  ['4', '5', '6'],
-  ['7', '8', '9'],
-  ['C', '0', '⌫'],
-]
 
 // 處理鍵盤按鍵
 function onKeyPress(key: string) {
@@ -54,14 +59,18 @@ function getKeyClass(key: string): string {
 
 <template>
   <GridLayout
-    rows="auto, auto, auto, auto"
+    rows="auto, auto, auto, auto, auto"
     columns="*, *, *"
     class="p-2 theme-bg-secondary"
   >
+    <!-- 功能列 -->
+    <ToolbarKeypad row="0" colSpan="3" />
+
+    <!-- 數字鍵盤 -->
     <Button
-      v-for="(key, keyIndex) in keypadRows.flat()"
-      :key="keyIndex"
-      :row="Math.floor(keyIndex / 3)"
+      v-for="(key, keyIndex) in currentLayout.flat()"
+      :key="`${layoutKey}-${key}`"
+      :row="Math.floor(keyIndex / 3) + 1"
       :col="keyIndex % 3"
       :text="key"
       @tap="onKeyPress(key)"
