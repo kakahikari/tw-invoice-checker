@@ -1,7 +1,7 @@
 import { NativeScriptConfig } from '@nativescript/core'
 
 export default {
-  id: 'org.nativescript.nsvuevitedemo',
+  id: 'tw.kakahikari.invoicechecker',
   appPath: 'src',
   appResourcesPath: 'App_Resources',
   android: {
