@@ -88,7 +88,7 @@ function showAbout() {
   const versionInfo = getVersionInfo()
   Dialogs.alert({
     title: '關於',
-    message: `${APP_NAME}\n\n版本：${versionInfo.version}\n建置號：${versionInfo.buildNumber}\n平台：${versionInfo.platform}\n\n台灣發票對獎工具，快速比對發票末三碼。`,
+    message: `${APP_NAME}\n\n版本：${versionInfo.version}\n建置號：${versionInfo.buildNumber}\n平台：${versionInfo.platform}\n\n發票來對喔是一款專為台灣民眾設計的發票對獎工具，支援國/台語語音播報，讓您快速完成對獎，不再錯過任何中獎機會！`,
     okButtonText: '確定',
   })
 }
