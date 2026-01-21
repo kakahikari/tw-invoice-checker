@@ -1,15 +1,21 @@
-import { ref, computed, watch } from 'nativescript-vue'
+import { ref, computed, watch, onMounted } from 'nativescript-vue'
 import { ApplicationSettings } from '@nativescript/core'
 import { STORAGE_KEYS, KEYPAD_LAYOUTS } from './constants'
 
-// 建立全域單例狀態
-const isLayoutReversed = ref(
-  ApplicationSettings.getBoolean(STORAGE_KEYS.KEYPAD_LAYOUT_REVERSED, false),
-)
+// 建立全域單例狀態（預設值）
+const isLayoutReversed = ref(false)
+let isInitialized = false
 
 // 統一處理狀態持久化
 watch(isLayoutReversed, newValue => {
-  ApplicationSettings.setBoolean(STORAGE_KEYS.KEYPAD_LAYOUT_REVERSED, newValue)
+  try {
+    ApplicationSettings.setBoolean(
+      STORAGE_KEYS.KEYPAD_LAYOUT_REVERSED,
+      newValue,
+    )
+  } catch (error) {
+    console.error('Error saving keypad layout:', error)
+  }
 })
 
 /**
@@ -18,6 +24,20 @@ watch(isLayoutReversed, newValue => {
  * 提供全域鍵盤佈局狀態管理與持久化
  */
 export function useKeypadLayout() {
+  onMounted(() => {
+    if (!isInitialized) {
+      isInitialized = true
+      try {
+        isLayoutReversed.value = ApplicationSettings.getBoolean(
+          STORAGE_KEYS.KEYPAD_LAYOUT_REVERSED,
+          false,
+        )
+      } catch (error) {
+        console.error('Error initializing keypad layout:', error)
+      }
+    }
+  })
+
   /**
    * 當前鍵盤佈局
    */
