@@ -17,15 +17,15 @@
   },
   "dependencies": {
     "@nativescript-community/audio": "^6.4.13",
-    "@nativescript/core": "~9.0.8",
+    "@nativescript/core": "~9.0.11",
     "@triniwiz/nativescript-image-cache-it": "^7.5.0",
     "@valor/nativescript-websockets": "^2.0.2",
     "nativescript-inappbrowser": "^3.2.0",
     "nativescript-vue": "3.0.2"
   },
   "devDependencies": {
-    "@nativescript/android": "~9.0.1",
-    "@nativescript/ios": "~9.0.2",
+    "@nativescript/android": "~9.0.2",
+    "@nativescript/ios": "~9.0.3",
     "@nativescript/tailwind": "^4.0.6",
     "@nativescript/types": "~9.0.0",
     "@nativescript/vite": "^1.0.5",
@@ -33,7 +33,7 @@
     "@vitest/ui": "^4.0.17",
     "concurrently": "^9.0.1",
     "happy-dom": "^20.3.1",
-    "nativescript": "~9.0.1",
+    "nativescript": "~9.0.2",
     "patch-package": "^8.0.1",
     "prettier": "^3.7.4",
     "prettier-plugin-css-order": "^2.2.0",
