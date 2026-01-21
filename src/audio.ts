@@ -35,26 +35,14 @@ export function useAudio() {
     if (!isInitialized) {
       isInitialized = true
       try {
-        let storedVersion = ApplicationSettings.getString(
+        const storedVersion = ApplicationSettings.getString(
           STORAGE_KEYS.AUDIO_VERSION,
           'mandarin-male',
         )
-        let storedMuted = ApplicationSettings.getBoolean(
+        const storedMuted = ApplicationSettings.getBoolean(
           STORAGE_KEYS.IS_MUTED,
           false,
         )
-
-        // 遷移舊的 'none' 狀態
-        if (storedVersion === 'none') {
-          storedVersion = 'mandarin-male'
-          storedMuted = true
-          // 立即寫入修正後的狀態
-          ApplicationSettings.setString(
-            STORAGE_KEYS.AUDIO_VERSION,
-            storedVersion,
-          )
-          ApplicationSettings.setBoolean(STORAGE_KEYS.IS_MUTED, true)
-        }
 
         currentAudioVersion.value = storedVersion as AudioVersion
         isMuted.value = storedMuted
