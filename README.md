@@ -55,7 +55,25 @@ npm run dev:ios
 npm run dev:android
 ```
 
+#### 開發伺服器與連線機制
+
+1.  **Vite Server**: 電腦端啟動 WebSocket 伺服器 (Port `5173`)，負責 HMR (熱重載) 與檔案派送
+2.  **App Client**: 手機/模擬器上的 App 啟動後，會透過網路連回電腦 IP 載入程式碼
+
+若 App 啟動後**黑畫面**或出現連線錯誤，通常是因為**手機無法存取電腦 IP**
+
+#### 連線方式指南
+
+- **模擬器 (Simulator)**:
+  - 直接使用電腦網路，通常無需設定
+
+- **實體機 - 同區域網路 (Wi-Fi)**:
+  - 確保手機與電腦連線到**同一個 Wi-Fi**。
+  - 注意防火牆設定需允許 Port 5173。
+
 ### Develop with Live Reload
+
+此模式不使用 HMR (熱重載)，每次存檔皆會重啟 App，但**不需要**手機與電腦的網路互通
 
 ```
 ns debug ios --no-hmr
