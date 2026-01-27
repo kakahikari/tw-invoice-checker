@@ -96,9 +96,12 @@ function showAbout() {
 
 <template>
   <!-- 分開處理平台 (nativescript-vue#1052) -->
-  <ActionItem v-if="isAndroid" android.position="actionBar" @tap="showMenu">
-    <Label text="⋮" class="text-center text-white text-2xl" />
-  </ActionItem>
+  <ActionItem
+    v-if="isAndroid"
+    android.systemIcon="ic_menu_moreoverflow"
+    android.position="actionBar"
+    @tap="showMenu"
+  />
   <ActionItem v-else ios.position="right" @tap="showMenu">
     <Label text="⋮" class="text-center text-white text-2xl" />
   </ActionItem>

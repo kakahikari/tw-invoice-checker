@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref, computed } from 'nativescript-vue'
-import { Frame, Dialogs } from '@nativescript/core'
+import { Frame, Dialogs, isAndroid } from '@nativescript/core'
 import { useTheme } from '../theme'
 import { themeColors, getColor } from '../colors'
 import { useWinningNumbers } from '../composables/useWinningNumbers'
@@ -99,7 +99,13 @@ function goBack() {
     statusBarStyle="light"
   >
     <ActionBar title="開獎號碼" :backgroundColor="actionBarBgColor">
-      <NavigationButton text="返回" @tap="goBack" />
+      <!-- 分開處理平台 (nativescript-vue#1052) -->
+      <NavigationButton
+        v-if="isAndroid"
+        android.systemIcon="ic_menu_back"
+        @tap="goBack"
+      />
+      <NavigationButton v-else text="返回" @tap="goBack" />
     </ActionBar>
 
     <GridLayout rows="auto, *, auto">
