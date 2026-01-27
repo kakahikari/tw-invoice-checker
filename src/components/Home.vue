@@ -14,6 +14,7 @@ import {
   type WinningMatch,
 } from '../composables/useInvoiceChecker'
 import { useAppSound } from '../composables/useAppSound'
+import { Haptics, HapticNotificationType } from '@nativescript/haptics'
 
 // 使用全域主題狀態
 const { isDarkMode } = useTheme()
@@ -193,6 +194,7 @@ async function performCheck() {
 
     if (result.hasWon) {
       playWinSound().catch(e => console.error(e))
+      Haptics.notification(HapticNotificationType.SUCCESS)
       await showWinningDialog(result.matches)
     } else {
       playLoseSound().catch(e => console.error(e))
