@@ -2,12 +2,25 @@
 import { computed } from 'nativescript-vue'
 import { useAudioControl } from '../composables/useAudioControl'
 import { useKeypadLayout } from '../keypad'
+import { useTheme } from '../theme'
+import { themeColors, getButtonColors } from '../colors'
 
 // 音效管理
 const { isMuted, toggleSound, showAudioVersionSelector } = useAudioControl()
 
 // 鍵盤佈局管理
 const { isLayoutReversed, toggleLayout } = useKeypadLayout()
+
+// 主題
+const { isDarkMode } = useTheme()
+
+// 功能列按鈕顏色
+const toolbarBgColor = computed(
+  () => getButtonColors(themeColors.toolbar, isDarkMode.value).bg,
+)
+const toolbarTextColor = computed(
+  () => getButtonColors(themeColors.toolbar, isDarkMode.value).text,
+)
 
 // 音效是否開啟
 const isSoundEnabled = computed(() => !isMuted.value)
@@ -26,7 +39,9 @@ const layoutIcon = computed(() => (isLayoutReversed.value ? '↓' : '↑'))
       col="0"
       :text="soundIcon"
       @tap="toggleSound"
-      class="m-1 p-2 text-2xl font-bold rounded-lg toolbar-btn"
+      class="m-1 p-2 text-2xl font-bold rounded-lg"
+      :backgroundColor="toolbarBgColor"
+      :color="toolbarTextColor"
     />
 
     <!-- 語言選擇 -->
@@ -34,7 +49,9 @@ const layoutIcon = computed(() => (isLayoutReversed.value ? '↓' : '↑'))
       col="1"
       text="語"
       @tap="showAudioVersionSelector"
-      class="m-1 p-2 text-2xl font-bold rounded-lg toolbar-btn"
+      class="m-1 p-2 text-2xl font-bold rounded-lg"
+      :backgroundColor="toolbarBgColor"
+      :color="toolbarTextColor"
     />
 
     <!-- 鍵盤排序 -->
@@ -42,7 +59,9 @@ const layoutIcon = computed(() => (isLayoutReversed.value ? '↓' : '↑'))
       col="2"
       :text="layoutIcon"
       @tap="toggleLayout"
-      class="m-1 p-2 text-2xl font-bold rounded-lg toolbar-btn"
+      class="m-1 p-2 text-2xl font-bold rounded-lg"
+      :backgroundColor="toolbarBgColor"
+      :color="toolbarTextColor"
     />
   </GridLayout>
 </template>

@@ -1,90 +1,23 @@
-@import "tailwindcss";
-
-/* 
- * --------------------------------------------------------------------------
- *  Theme Colors Management
- * --------------------------------------------------------------------------
- *  統一管理應用程式的配色系統 (深色/淺色模式)
- */
-
-/* 主背景色 (Page, 上半部顯示區) */
-.theme-bg-primary {
-  background-color: #16a34a; /* green-600 */
-  color: white;
-}
-.ns-dark .theme-bg-primary,
-.ns-dark.theme-bg-primary {
-  background-color: #064e3b; /* emerald-900 */
-  color: white;
-}
-
-/* 次要背景色 (下半部鍵盤區容器) */
-.theme-bg-secondary {
-  background-color: #f0fdf4; /* green-50 */
-}
-.ns-dark .theme-bg-secondary,
-.ns-dark.theme-bg-secondary {
-  background-color: #020617; /* slate-950 */
-}
-
-/* ActionBar */
-ActionBar {
-  background-color: #16a34a; /* green-600 */
-  color: white;
-}
-.ns-dark ActionBar {
-  background-color: #064e3b; /* emerald-900 */
-  color: white;
-}
+@import 'tailwindcss';
 
 /*
  * --------------------------------------------------------------------------
- *  Toolbar Buttons
+ *  NativeScript 顏色管理說明
  * --------------------------------------------------------------------------
+ *
+ *  NativeScript 的 CSS 選擇器（如 .ns-dark）在子元件中無法正確繼承，
+ *  因此所有需要響應深色模式的元件都必須使用 :backgroundColor 和 :color 屬性綁定。
+ *
+ *  顏色定義集中於 src/colors.ts，方便維護和修改。
+ *
+ *  使用方式：
+ *  1. 引入 colors 模組
+ *     import { themeColors, getColor, getButtonColors } from '../colors'
+ *
+ *  2. 使用 computed 取得當前主題顏色
+ *     const bgColor = computed(() => getColor(themeColors.primary, isDarkMode.value))
+ *
+ *  3. 在模板中使用 :backgroundColor 屬性
+ *     <Page :backgroundColor="bgColor" />
+ *     <Button :backgroundColor="btnBgColor" :color="btnTextColor" />
  */
-
-/* 功能列按鈕 */
-.toolbar-btn {
-  background-color: #d1fae5; /* green-100 */
-  color: #064e3b; /* emerald-900 */
-}
-.ns-dark .toolbar-btn {
-  background-color: #065f46; /* emerald-800 */
-  color: #d1fae5; /* green-100 */
-}
-
-/*
- * --------------------------------------------------------------------------
- *  Keypad Buttons
- * --------------------------------------------------------------------------
- */
-
-/* 一般數字鍵 */
-.key-normal {
-  background-color: #ffffff;
-  color: #0f172a; /* slate-900 */
-}
-.ns-dark .key-normal {
-  background-color: #334155; /* slate-700 */
-  color: #ffffff;
-}
-
-/* 清除鍵 (C) */
-.key-clear {
-  background-color: #ef4444; /* red-500 */
-  color: white;
-}
-.ns-dark .key-clear {
-  background-color: #dc2626; /* red-600 */
-  color: white;
-}
-
-/* 刪除鍵 (⌫) */
-.key-delete {
-  background-color: #f97316; /* orange-500 */
-  color: white;
-}
-.ns-dark .key-delete {
-  background-color: #ea580c; /* orange-600 */
-  color: white;
-}

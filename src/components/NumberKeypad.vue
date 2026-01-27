@@ -1,8 +1,10 @@
 <script lang="ts" setup>
 // 九宮格數字鍵盤組件
-import { onUnmounted, ref, watch } from 'nativescript-vue'
+import { computed, onUnmounted, ref, watch } from 'nativescript-vue'
 import { useAppSound } from '../composables/useAppSound'
 import { useKeypadLayout } from '../keypad'
+import { useTheme } from '../theme'
+import { themeColors, getColor, getButtonColors } from '../colors'
 import ToolbarKeypad from './ToolbarKeypad.vue'
 
 const emit = defineEmits<{
@@ -16,6 +18,14 @@ const { playDigitSound, dispose } = useAppSound()
 
 // 使用鍵盤佈局管理
 const { currentLayout, isLayoutReversed } = useKeypadLayout()
+
+// 主題
+const { isDarkMode } = useTheme()
+
+// 容器背景色
+const secondaryBgColor = computed(() =>
+  getColor(themeColors.secondary, isDarkMode.value),
+)
 
 // 用於觸發重新渲染的 key
 const layoutKey = ref(0)
@@ -46,14 +56,24 @@ function onKeyPress(key: string) {
   }
 }
 
-// 取得按鍵 CSS class
-function getKeyClass(key: string): string {
+// 按鍵背景色
+function getKeyBgColor(key: string): string {
   if (key === 'C') {
-    return 'key-clear'
+    return getButtonColors(themeColors.keyClear, isDarkMode.value).bg
   } else if (key === '⌫') {
-    return 'key-delete'
+    return getButtonColors(themeColors.keyDelete, isDarkMode.value).bg
   }
-  return 'key-normal'
+  return getButtonColors(themeColors.keyNormal, isDarkMode.value).bg
+}
+
+// 按鍵文字色
+function getKeyTextColor(key: string): string {
+  if (key === 'C') {
+    return getButtonColors(themeColors.keyClear, isDarkMode.value).text
+  } else if (key === '⌫') {
+    return getButtonColors(themeColors.keyDelete, isDarkMode.value).text
+  }
+  return getButtonColors(themeColors.keyNormal, isDarkMode.value).text
 }
 </script>
 
@@ -61,7 +81,8 @@ function getKeyClass(key: string): string {
   <GridLayout
     rows="auto, auto, auto, auto, auto"
     columns="*, *, *"
-    class="p-2 theme-bg-secondary"
+    class="p-2"
+    :backgroundColor="secondaryBgColor"
   >
     <!-- 功能列 -->
     <ToolbarKeypad row="0" colSpan="3" />
@@ -75,7 +96,8 @@ function getKeyClass(key: string): string {
       :text="key"
       @tap="onKeyPress(key)"
       class="m-1 p-4 text-2xl font-bold rounded-lg"
-      :class="getKeyClass(key)"
+      :backgroundColor="getKeyBgColor(key)"
+      :color="getKeyTextColor(key)"
     />
   </GridLayout>
 </template>

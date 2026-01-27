@@ -91,40 +91,45 @@ npm run clean
 
 ### 樣式系統
 
-本專案使用 Tailwind CSS 4 搭配自定義 CSS class 進行樣式管理。所有關於配色的定義統一集中於 `src/app.css`，避免在 Vue 模板中散落顏色邏輯
+本專案使用 Tailwind CSS 4 進行樣式管理。
 
 #### 深色/淺色模式 (Dark Mode)
 
-結合了 CSS class 與 Vue 的狀態管理：
+**重要限制**: NativeScript 的 CSS 選擇器（如 `.ns-dark`）在子元件中**無法正確繼承**，因此所有需要響應深色模式的元件都必須使用 `:backgroundColor` 和 `:color` 屬性綁定。
 
 1.  **狀態管理**: 使用 `src/theme.ts` 中的 `useTheme` hook 統一管理狀態與持久化。
-2.  **樣式套用**: 透過在根元素 (`Page`) 切換 `.ns-dark` class 來實現樣式切換：
+
+2.  **顏色管理**: 所有顏色定義集中於 `src/colors.ts`，提供統一的顏色取得函數。
+
+3.  **使用方式**:
 
     ```vue
     <script setup>
+    import { computed } from 'nativescript-vue'
     import { useTheme } from '../theme'
+    import { themeColors, getColor, getButtonColors } from '../colors'
+
     const { isDarkMode } = useTheme()
+
+    // Layout 元件背景色
+    const primaryBgColor = computed(() =>
+      getColor(themeColors.primary, isDarkMode.value),
+    )
+
+    // Button 元件顏色
+    const btnColors = computed(() =>
+      getButtonColors(themeColors.keyNormal, isDarkMode.value),
+    )
     </script>
 
     <template>
-      <Page :class="{ 'ns-dark': isDarkMode }">
-        <!-- 內容 -->
+      <Page :backgroundColor="primaryBgColor">
+        <Button
+          :backgroundColor="btnColors.bg"
+          :color="btnColors.text"
+        />
       </Page>
     </template>
-    ```
-
-3.  **樣式定義**: 在 `src/app.css` 中使用 `.ns-dark` 前綴或後代選擇器定義深色模式樣式：
-
-    ```css
-    /* 淺色模式 */
-    .theme-bg-primary {
-      background-color: #16a34a;
-    }
-
-    /* 深色模式 */
-    .ns-dark .theme-bg-primary {
-      background-color: #064e3b;
-    }
     ```
 
 ## 測試

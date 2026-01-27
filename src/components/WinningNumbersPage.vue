@@ -2,6 +2,7 @@
 import { ref, computed } from 'nativescript-vue'
 import { Frame, Dialogs } from '@nativescript/core'
 import { useTheme } from '../theme'
+import { themeColors, getColor } from '../colors'
 import { useWinningNumbers } from '../composables/useWinningNumbers'
 
 // Props 定義
@@ -11,6 +12,17 @@ const props = defineProps<{
 
 // 使用全域主題狀態
 const { isDarkMode } = useTheme()
+
+// 主題背景色 (NativeScript 元件必須用 :backgroundColor 屬性)
+const primaryBgColor = computed(() =>
+  getColor(themeColors.primary, isDarkMode.value),
+)
+const secondaryBgColor = computed(() =>
+  getColor(themeColors.secondary, isDarkMode.value),
+)
+const actionBarBgColor = computed(() =>
+  getColor(themeColors.actionBar, isDarkMode.value),
+)
 
 // 取得開獎號碼資料
 const {
@@ -83,10 +95,10 @@ function goBack() {
 <template>
   <Page
     :class="{ 'ns-dark': isDarkMode }"
-    class="theme-bg-primary"
+    :backgroundColor="primaryBgColor"
     statusBarStyle="light"
   >
-    <ActionBar title="開獎號碼">
+    <ActionBar title="開獎號碼" :backgroundColor="actionBarBgColor">
       <NavigationButton text="返回" @tap="goBack" />
     </ActionBar>
 
@@ -110,7 +122,7 @@ function goBack() {
       <!-- 內容區 (淺色背景) -->
       <GridLayout
         row="1"
-        class="theme-bg-secondary"
+        :backgroundColor="secondaryBgColor"
         style="border-top-left-radius: 20; border-top-right-radius: 20"
       >
         <ScrollView>
@@ -240,7 +252,8 @@ function goBack() {
       <GridLayout
         row="2"
         :columns="canTogglePeriod ? '*, *' : '*'"
-        class="p-4 theme-bg-secondary"
+        class="p-4"
+        :backgroundColor="secondaryBgColor"
       >
         <!-- 切換期數按鈕 -->
         <Button

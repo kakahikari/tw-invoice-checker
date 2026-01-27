@@ -2,6 +2,7 @@
 import { ref, computed, nextTick, $navigateTo } from 'nativescript-vue'
 import { Dialogs } from '@nativescript/core'
 import { APP_NAME } from '../constants'
+import { themeColors, getColor } from '../colors'
 import NumberKeypad from './NumberKeypad.vue'
 import AppMenu from './AppMenu.vue'
 import WinningNumbersPage from './WinningNumbersPage.vue'
@@ -211,20 +212,31 @@ const displayText = computed(() => {
   const digits = inputNumbers.value
   return [digits[0] ?? '_', digits[1] ?? '_', digits[2] ?? '_'].join(' ')
 })
+
+// 主題背景色 (NativeScript 元件必須用 :backgroundColor 屬性)
+const primaryBgColor = computed(() =>
+  getColor(themeColors.primary, isDarkMode.value),
+)
+const secondaryBgColor = computed(() =>
+  getColor(themeColors.secondary, isDarkMode.value),
+)
+const actionBarBgColor = computed(() =>
+  getColor(themeColors.actionBar, isDarkMode.value),
+)
 </script>
 
 <template>
   <Frame>
     <Page
       :class="{ 'ns-dark': isDarkMode }"
-      class="theme-bg-primary"
+      :backgroundColor="primaryBgColor"
       statusBarStyle="light"
     >
-      <ActionBar>
+      <ActionBar :backgroundColor="actionBarBgColor">
         <Label :text="APP_NAME" class="font-bold text-lg text-white" />
         <AppMenu />
       </ActionBar>
-      <GridLayout rows="auto, auto, *, 80" class="theme-bg-primary">
+      <GridLayout rows="auto, auto, *, 80" :backgroundColor="primaryBgColor">
         <Label
           row="0"
           class="text-7xl align-middle text-center text-white font-bold"
@@ -261,7 +273,12 @@ const displayText = computed(() => {
           </StackLayout>
         </GridLayout>
 
-        <GridLayout row="2" rows="*,auto,*" class="p-6 theme-bg-secondary">
+        <GridLayout
+          row="2"
+          rows="*,auto,*"
+          class="p-6"
+          :backgroundColor="secondaryBgColor"
+        >
           <NumberKeypad
             row="1"
             @number="onNumberPress"
