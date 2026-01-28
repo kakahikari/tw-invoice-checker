@@ -251,7 +251,7 @@ const actionBarColors = computed(() =>
         ></Label>
 
         <!-- 期數選擇與顯示 -->
-        <GridLayout row="1" class="px-4">
+        <GridLayout row="1" class="px-4 pb-2">
           <StackLayout verticalAlignment="center">
             <Label
               text="對獎月份"
