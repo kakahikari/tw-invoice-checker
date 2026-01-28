@@ -23,6 +23,9 @@ const secondaryBgColor = computed(() =>
 const actionBarColors = computed(() =>
   getButtonColors(themeColors.actionBar, isDarkMode.value),
 )
+const buttonColors = computed(() =>
+  getButtonColors(themeColors.keyNormal, isDarkMode.value),
+)
 
 // 取得開獎號碼資料
 const {
@@ -270,8 +273,10 @@ function goBack() {
           v-if="canTogglePeriod"
           col="0"
           :text="`切換至 ${otherPeriodMonths}`"
-          class="key-normal text-base font-bold rounded-lg mr-2"
+          class="text-base font-bold rounded-lg mr-2"
           height="50"
+          :backgroundColor="buttonColors.bg"
+          :color="buttonColors.text"
           @tap="togglePeriod"
         />
 
@@ -279,9 +284,11 @@ function goBack() {
         <Button
           :col="canTogglePeriod ? 1 : 0"
           text="更新號碼"
-          class="key-normal text-base font-bold rounded-lg"
+          class="text-base font-bold rounded-lg"
           :class="{ 'ml-2': canTogglePeriod }"
           height="50"
+          :backgroundColor="buttonColors.bg"
+          :color="buttonColors.text"
           :isEnabled="!isLoading"
           @tap="onUpdatePress"
         />
