@@ -18,6 +18,7 @@ const COLORS = {
   emerald900: '#064e3b',
 
   // Slate
+  slate200: '#e2e8f0',
   slate700: '#334155',
   slate900: '#0f172a',
   slate950: '#020617',
@@ -64,7 +65,7 @@ export const themeColors = {
 
   // 一般數字鍵
   keyNormal: {
-    bg: { light: COLORS.white, dark: COLORS.slate700 },
+    bg: { light: COLORS.slate200, dark: COLORS.slate700 },
     text: { light: COLORS.slate900, dark: COLORS.white },
   },
 
