@@ -2,7 +2,7 @@
 import { ref, computed } from 'nativescript-vue'
 import { Frame, Dialogs, isAndroid } from '@nativescript/core'
 import { useTheme } from '../theme'
-import { themeColors, getColor } from '../colors'
+import { themeColors, getColor, getButtonColors } from '../colors'
 import { useWinningNumbers } from '../composables/useWinningNumbers'
 
 // Props 定義
@@ -20,8 +20,8 @@ const primaryBgColor = computed(() =>
 const secondaryBgColor = computed(() =>
   getColor(themeColors.secondary, isDarkMode.value),
 )
-const actionBarBgColor = computed(() =>
-  getColor(themeColors.actionBar, isDarkMode.value),
+const actionBarColors = computed(() =>
+  getButtonColors(themeColors.actionBar, isDarkMode.value),
 )
 
 // 取得開獎號碼資料
@@ -98,7 +98,11 @@ function goBack() {
     :backgroundColor="primaryBgColor"
     statusBarStyle="light"
   >
-    <ActionBar title="開獎號碼" :backgroundColor="actionBarBgColor">
+    <ActionBar
+      title="開獎號碼"
+      :backgroundColor="actionBarColors.bg"
+      :color="actionBarColors.text"
+    >
       <!-- 分開處理平台 (nativescript-vue#1052) -->
       <NavigationButton
         v-if="isAndroid"

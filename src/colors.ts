@@ -52,8 +52,8 @@ export const themeColors = {
 
   // ActionBar
   actionBar: {
-    light: COLORS.green600,
-    dark: COLORS.emerald900,
+    bg: { light: COLORS.green600, dark: COLORS.emerald900 },
+    text: { light: COLORS.white, dark: COLORS.white },
   },
 
   // 功能列按鈕 (Toolbar)

@@ -2,7 +2,7 @@
 import { ref, computed, nextTick, $navigateTo } from 'nativescript-vue'
 import { Dialogs } from '@nativescript/core'
 import { APP_NAME } from '../constants'
-import { themeColors, getColor } from '../colors'
+import { themeColors, getColor, getButtonColors } from '../colors'
 import NumberKeypad from './NumberKeypad.vue'
 import AppMenu from './AppMenu.vue'
 import WinningNumbersPage from './WinningNumbersPage.vue'
@@ -222,8 +222,8 @@ const primaryBgColor = computed(() =>
 const secondaryBgColor = computed(() =>
   getColor(themeColors.secondary, isDarkMode.value),
 )
-const actionBarBgColor = computed(() =>
-  getColor(themeColors.actionBar, isDarkMode.value),
+const actionBarColors = computed(() =>
+  getButtonColors(themeColors.actionBar, isDarkMode.value),
 )
 </script>
 
@@ -234,7 +234,10 @@ const actionBarBgColor = computed(() =>
       :backgroundColor="primaryBgColor"
       statusBarStyle="light"
     >
-      <ActionBar :backgroundColor="actionBarBgColor">
+      <ActionBar
+        :backgroundColor="actionBarColors.bg"
+        :color="actionBarColors.text"
+      >
         <Label :text="APP_NAME" class="font-bold text-lg text-white" />
         <AppMenu />
       </ActionBar>
@@ -264,10 +267,10 @@ const actionBarBgColor = computed(() =>
                 class="text-center text-white font-bold text-2xl"
                 @tap="onShowWinningNumbersRequest"
               />
-              <Button
+              <Label
                 v-if="canTogglePeriod"
-                text="⮂"
-                class="text-white font-bold text-2xl ml-2 bg-transparent p-0"
+                text="⇄"
+                class="text-white font-bold text-2xl ml-2"
                 @tap="togglePeriod"
                 verticalAlignment="center"
               />
